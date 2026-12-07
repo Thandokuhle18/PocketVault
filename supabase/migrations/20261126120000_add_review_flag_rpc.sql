@@ -1,4 +1,4 @@
-create or replace function public.review_flag(p_flag_id uuid, p_note text)
+create or replace function public.review_flag(flag_id uuid, note text)
 returns void
 language plpgsql
 security definer
@@ -7,8 +7,9 @@ as $function$
 declare
   v_user_id uuid := auth.uid();
   v_business_id uuid;
-  v_note text := pg_catalog.btrim(p_note);
+  v_note text;
 begin
+  v_note := pg_catalog.btrim(note);
   if v_user_id is null then
     raise exception 'You can''t do that.' using errcode = '42501';
   end if;
@@ -19,7 +20,7 @@ begin
 
   select f.business_id into v_business_id
   from public.flags as f
-  where f.id = p_flag_id;
+  where f.id = flag_id;
 
   if not found or not public.is_owner_of(v_business_id) then
     raise exception 'You can''t do that.' using errcode = '42501';
@@ -29,7 +30,7 @@ begin
   set status = 'Reviewed'::public.flag_status,
       review_note = v_note,
       reviewed_by = v_user_id
-  where f.id = p_flag_id
+  where f.id = flag_id
     and f.status = 'Open'::public.flag_status;
 
   if not found then

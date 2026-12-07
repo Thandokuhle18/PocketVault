@@ -64,7 +64,7 @@ export default function Review() {
     if (trimmed.length < 3 || trimmed.length > 200) { setNoteError("Enter a note of 3 to 200 characters."); return; }
     if (!selected || !online) return;
     setBusy(true); setNoteError("");
-    const { error: reviewError } = await supabase.rpc("review_flag", { p_flag_id: selected.id, p_note: trimmed });
+    const { error: reviewError } = await supabase.rpc("review_flag", { flag_id: selected.id, note: trimmed });
     setBusy(false);
     if (reviewError) { setNoteError("Something went wrong. Try again."); return; }
     setSelected(null); setNote(""); setToast("Flag reviewed"); await load();

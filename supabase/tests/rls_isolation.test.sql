@@ -63,7 +63,7 @@ with changed as (update public.plan_lines set amount = 999 where business_id = '
 with changed as (update public.transactions set amount = 999 where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from changed), 0, 'transactions: A cannot UPDATE B');
 select throws_ok($q$update public.transaction_audits set reason = reason where business_id = 'b0000000-0000-0000-0000-000000000002'$q$, null, null, 'transaction_audits: A cannot UPDATE B');
 with changed as (update public.bills set amount = 999 where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from changed), 0, 'bills: A cannot UPDATE B');
-with changed as (update public.flags set status = 'Reviewed' where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from changed), 0, 'flags: A cannot UPDATE B');
+select throws_ok($q$update public.flags set status = 'Reviewed' where business_id = 'b0000000-0000-0000-0000-000000000002'$q$, null, null, 'flags: authenticated users cannot UPDATE B flags');
 
 with gone as (delete from public.profiles where id = '20000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from gone), 0, 'profiles: A cannot DELETE B');
 with gone as (delete from public.businesses where id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from gone), 0, 'businesses: A cannot DELETE B');

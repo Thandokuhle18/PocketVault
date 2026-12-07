@@ -97,7 +97,7 @@ npx supabase start
 npx supabase test db
 ```
 
-The RLS database test suite is being added in [PR #43](https://github.com/Thandokuhle18/PocketVault/pull/43); it will be available on `main` after that PR is merged.
+Docker is required to run the database suite locally. GitHub Actions runs the database test command automatically once the database-test workflow is on `main`. PR #43 is currently still open, so the workflow and test file have not reached `main` yet.
 
 ### End-to-end tests
 

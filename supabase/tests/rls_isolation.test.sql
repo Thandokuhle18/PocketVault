@@ -17,14 +17,15 @@ insert into public.businesses (id, name, type, stage, owner_id) values
   ('a0000000-0000-0000-0000-000000000001', 'Business A', 'Bakery or catering', 'Operating', '10000000-0000-0000-0000-000000000001'),
   ('b0000000-0000-0000-0000-000000000002', 'Business B', 'Bakery or catering', 'Operating', '20000000-0000-0000-0000-000000000002');
 
+insert into public.invites (id, business_id, email) values
+  ('a1000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'staff-a@example.test'),
+  ('a1000000-0000-0000-0000-000000000002', 'a0000000-0000-0000-0000-000000000001', 'pending-a@example.test'),
+  ('b1000000-0000-0000-0000-000000000002', 'b0000000-0000-0000-0000-000000000002', 'pending-b@example.test');
+
 insert into public.memberships (business_id, user_id, role) values
   ('a0000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'Owner'),
   ('a0000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000003', 'Staff'),
   ('b0000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'Owner');
-
-insert into public.invites (id, business_id, email) values
-  ('a1000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'pending-a@example.test'),
-  ('b1000000-0000-0000-0000-000000000002', 'b0000000-0000-0000-0000-000000000002', 'pending-b@example.test');
 insert into public.plan_lines (id, business_id, kind, name, amount) values
   ('a2000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'Monthly expense', 'Rent A', 100),
   ('b2000000-0000-0000-0000-000000000002', 'b0000000-0000-0000-0000-000000000002', 'Monthly expense', 'Rent B', 100);

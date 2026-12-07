@@ -73,7 +73,7 @@ with gone as (delete from public.plan_lines where business_id = 'b0000000-0000-0
 with gone as (delete from public.transactions where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from gone), 0, 'transactions: A cannot DELETE B');
 select throws_ok($q$delete from public.transaction_audits where business_id = 'b0000000-0000-0000-0000-000000000002'$q$, null, null, 'transaction_audits: A cannot DELETE B');
 with gone as (delete from public.bills where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from gone), 0, 'bills: A cannot DELETE B');
-with gone as (delete from public.flags where business_id = 'b0000000-0000-0000-0000-000000000002' returning 1) select is((select count(*)::int from gone), 0, 'flags: A cannot DELETE B');
+select throws_ok($q$delete from public.flags where business_id = 'b0000000-0000-0000-0000-000000000002'$q$, null, null, 'flags: authenticated users cannot DELETE B flags');
 
 -- Inserts targeting B must be rejected. Rows with no client INSERT policy
 -- are covered too, so every table's policy surface has an executable test.

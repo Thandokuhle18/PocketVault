@@ -113,5 +113,28 @@ select is((select count(*)::int from public.transaction_audits where transaction
 select throws_ok($q$update public.transaction_audits set reason = 'tampered' where transaction_id = 'a3000000-0000-0000-0000-000000000010'$q$, null, null, 'normal user cannot edit audit rows');
 select throws_ok($q$delete from public.transaction_audits where transaction_id = 'a3000000-0000-0000-0000-000000000010'$q$, null, null, 'normal user cannot delete audit rows');
 
+-- The review RPC is the only client path for the narrowly scoped flag update.
+select lives_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', '  Checked and explained  ')$q$, 'Owner A can review an Open flag in Business A');
+select is((select status::text from public.flags where id = 'a5000000-0000-0000-0000-000000000001'), 'Reviewed', 'review RPC changes flag status');
+select is((select review_note from public.flags where id = 'a5000000-0000-0000-0000-000000000001'), 'Checked and explained', 'review RPC trims and saves note');
+select is((select reviewed_by from public.flags where id = 'a5000000-0000-0000-0000-000000000001'), '10000000-0000-0000-0000-000000000001'::uuid, 'review RPC records reviewer');
+select throws_ok($q$select public.review_flag('b5000000-0000-0000-0000-000000000002', 'Not my business')$q$, '42501', null, 'Owner A cannot review Business B flag');
+set local role postgres;
+select is((select status::text from public.flags where id = 'b5000000-0000-0000-0000-000000000002'), 'Open', 'Business B flag remains unchanged after denied review');
+select is((select review_note from public.flags where id = 'b5000000-0000-0000-0000-000000000002'), null, 'Business B review note remains unchanged');
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '30000000-0000-0000-0000-000000000003', true);
+select throws_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', 'Staff cannot review')$q$, '42501', null, 'Staff cannot review a flag');
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', true);
+select throws_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', '  ')$q$, '22023', null, 'review note shorter than three trimmed characters is rejected');
+select throws_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', repeat('x', 201))$q$, '22023', null, 'review note longer than 200 characters is rejected');
+select throws_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', 'Already reviewed again')$q$, '55000', null, 'already Reviewed flag cannot be reviewed again');
+select ok(not has_function_privilege('anon', 'public.review_flag(uuid,text)', 'EXECUTE'), 'anon has no EXECUTE grant for review RPC');
+select ok(has_function_privilege('authenticated', 'public.review_flag(uuid,text)', 'EXECUTE'), 'authenticated has EXECUTE grant for review RPC');
+set local role anon;
+select throws_ok($q$select public.review_flag('a5000000-0000-0000-0000-000000000001', 'Anonymous call')$q$, '42501', null, 'anon cannot execute review RPC');
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-000000000001', true);
+
 select * from finish();
 rollback;

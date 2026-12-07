@@ -1,6 +1,6 @@
 # PocketVault
 
-**Live app: [pocket-vault-kl9k.vercel.app](https://pocket-vault-kl9k.vercel.app)**
+**Live app: [https://pocket-vault-lac.vercel.app](https://pocket-vault-lac.vercel.app)**
 
 PocketVault helps small business owners plan, track, and protect their money so they can stay profitable and debt-free.
 

@@ -6,15 +6,15 @@ PocketVault helps small business owners plan, track, and protect their money so 
 
 ## Screen previews
 
-These exported design screenshots preview key PocketVault screens; they are not captures from a signed-in live session.
+Screenshots of PocketVault captured from a signed-in live session.
 
-| Dashboard | Financial planner | Ledger |
+| Dashboard | Ledger | Bills |
 |---|---|---|
-| ![Dashboard with Safe Debt Guard status](docs/designs/s6_dashboard_normal_safe.png) | ![Planner with income and expenses](docs/designs/s7_planner_normal_income.png) | ![Owner ledger](docs/designs/s8_ledger_normal_owner.png) |
+| ![Dashboard with cash on hand and approval alert](docs/screenshots/dashboard.png) | ![Owner ledger with transactions](docs/screenshots/ledger.png) | ![Bills screen with overdue bills](docs/screenshots/bills.png) |
 
-| Bills | Settings and team |
+| Planner | Approvals |
 |---|---|
-| ![Owner bills screen](docs/designs/s9_bills_normal_owner.png) | ![Owner settings screen](docs/designs/s10_settings_normal_owner.png) |
+| ![Financial planner with monthly expense estimates](docs/screenshots/planner.png) | ![Approval queue with one pending transaction](docs/screenshots/approvals.png) |
 
 ## Test accounts
 

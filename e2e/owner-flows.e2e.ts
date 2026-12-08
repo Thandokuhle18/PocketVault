@@ -76,7 +76,11 @@ test("Owner approves a pending transaction submitted by Staff", async ({ page, b
     await ownerTransaction.getByRole("button", { name: "Review" }).click();
     await expect(ownerPage.getByRole("dialog", { name: "Approve this transaction?" })).toBeVisible();
     await ownerPage.getByRole("button", { name: "Approve", exact: true }).click();
-    await expect(ownerTransaction.getByText("Approved", { exact: true })).toBeVisible();
+    await expect(ownerPage.getByRole("status")).toContainText("Transaction approved");
+    await expect(ownerTransaction).toHaveCount(0);
+    await ownerPage.goto("/ledger");
+    const approvedTransaction = ownerPage.locator("main article").filter({ hasText: description });
+    await expect(approvedTransaction.getByText("Approved", { exact: true })).toBeVisible();
   } finally {
     await ownerContext.close();
   }

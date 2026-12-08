@@ -61,7 +61,7 @@ test("Owner approves a pending transaction submitted by Staff", async ({ page, b
   await dialog.getByLabel("Description").fill(description);
   await dialog.getByLabel("Amount").fill("2250.00");
   await dialog.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Sent to the owner for approval.");
+  await expect(page.locator('[role="status"]').filter({ hasText: "Sent to the owner for approval." })).toBeVisible();
   const staffTransaction = page.locator("main article").filter({ hasText: description });
   await expect(staffTransaction.getByText("Pending", { exact: true })).toBeVisible();
 
@@ -76,7 +76,7 @@ test("Owner approves a pending transaction submitted by Staff", async ({ page, b
     await ownerTransaction.getByRole("button", { name: "Review" }).click();
     await expect(ownerPage.getByRole("dialog", { name: "Approve this transaction?" })).toBeVisible();
     await ownerPage.getByRole("button", { name: "Approve", exact: true }).click();
-    await expect(ownerPage.getByRole("status")).toContainText("Transaction approved");
+    await expect(ownerPage.locator('[role="status"]').filter({ hasText: "Transaction approved" })).toBeVisible();
     await expect(ownerTransaction).toHaveCount(0);
     await ownerPage.goto("/ledger");
     const approvedTransaction = ownerPage.locator("main article").filter({ hasText: description });

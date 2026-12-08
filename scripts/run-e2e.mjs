@@ -15,7 +15,7 @@ function redact(output) {
     .replace(/sb_(?:secret|publishable)_[A-Za-z0-9_-]+/g, "[redacted]");
   return safe
     .split(/\r?\n/)
-    .filter((line) => !/(?:ANON_KEY|PUBLISHABLE_KEY|SERVICE_ROLE_KEY|SECRET_KEY|SEED_PASSWORD|JWT_SECRET|DB_URL|DATABASE_URL)\s*=/i.test(line))
+    .filter((line) => !/^\s*(?:export\s+)?[A-Z][A-Z0-9_]*\s*=/.test(line))
     .join("\n");
 }
 

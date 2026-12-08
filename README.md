@@ -101,7 +101,7 @@ Docker is required to run the database suite locally. GitHub Actions runs the da
 
 ### End-to-end tests
 
-End-to-end tests use Playwright with Chromium against the local Supabase stack only. Docker Desktop must be running. Start Supabase, install Chromium once, then run:
+End-to-end tests use Playwright with Chromium against the local Supabase stack only. Use Node.js 22 or later and have Docker Desktop running. Start Supabase, install Chromium once, then run:
 
 ```sh
 npm run supabase:start

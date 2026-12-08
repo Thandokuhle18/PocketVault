@@ -101,7 +101,15 @@ Docker is required to run the database suite locally. GitHub Actions runs the da
 
 ### End-to-end tests
 
-There is no end-to-end test suite or runner configured on `main` yet. The implementation plan describes Playwright flows, but no Playwright dependency, config, or test files are currently checked in.
+End-to-end tests use Playwright with Chromium against the local Supabase stack only. Use Node.js 22 or later and have Docker Desktop running. Start Supabase, install Chromium once, then run:
+
+```sh
+npm run supabase:start
+npx playwright install chromium
+npm run test:e2e
+```
+
+`npm run test:e2e` reads the local API URL and keys from `npx supabase status`, seeds the local test accounts and sample data with `scripts/seed.mjs`, then starts the Vite dev server and runs the browser flows. It rejects a non-local Supabase URL. The tests cover an Owner adding a transaction, paying a bill, and approving a transaction submitted by Staff. CI follows the same local-only flow.
 
 ## Project structure
 
